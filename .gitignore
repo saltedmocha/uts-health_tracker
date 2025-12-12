@@ -1,0 +1,26 @@
+# Obj(?) related
+*.d
+*.slo
+*.lo
+*.o
+*.obj
+
+# Debug
+*.gch
+*.pch
+
+# Lib
+*.so
+*.dylib
+*.dll
+*.lai
+*.la
+*.a
+*.lib
+
+# Runnable / Executable
+*.exe
+*.out
+*.app
+
+dist/
