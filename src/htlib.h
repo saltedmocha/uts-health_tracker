@@ -2,19 +2,24 @@
 
 #define HTLIB_H
 
+#include <cstddef>
 #include <cstdint>
+#include <vector>
 struct HealthData {
 	uint8_t drinkCount, stepCount, sleepHourCount;
 };
 
 struct DayData {
+	char *date;
 	uint8_t day;
 	HealthData *dailyData;
 };
 
-
 struct WeeklyData {
-	DayData dailyData[7];
+	std::vector<DayData> dailyData;
+
+	size_t len();
+	void addTodayData(DayData todayData);
 };
 
 struct WeeklyAverage {
@@ -22,6 +27,6 @@ struct WeeklyAverage {
 	float stepCountAverage;
 	float sleepHourAverage;
 
-	float getWeeklyAverage(WeeklyData weeklyData);
+	float avg(WeeklyData weeklyData);
 };
 #endif

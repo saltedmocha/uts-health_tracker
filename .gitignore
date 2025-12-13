@@ -6,7 +6,7 @@
 *.obj
 
 # Debug
-*.gch
+src/*.gch
 *.pch
 
 # Lib

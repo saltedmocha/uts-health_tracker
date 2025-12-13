@@ -1,10 +1,13 @@
 #include "htlib.h"
+#include <cstddef>
 #include <cstdint>
 
-float WeeklyAverage::getWeeklyAverage(WeeklyData weeklyData)
+size_t WeeklyData::len()
 {
-	uint8_t *dcptr;	 // Drink count pointer
-	uint8_t *scptr;	 // Step count pointer
-	uint8_t *shcptr; // Sleep count pointer
+	return sizeof(WeeklyData::dailyData);
+}
+
+float sum(uint8_t *numptr)
+{
 	return 0.0;
 }
