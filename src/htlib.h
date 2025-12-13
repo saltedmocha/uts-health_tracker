@@ -5,28 +5,29 @@
 #include <cstddef>
 #include <cstdint>
 #include <vector>
+
+namespace ht
+{
 struct HealthData {
 	uint8_t drinkCount, stepCount, sleepHourCount;
 };
 
 struct DayData {
-	char *date;
 	uint8_t day;
-	HealthData *dailyData;
-};
-
-struct WeeklyData {
-	std::vector<DayData> dailyData;
-
-	size_t len();
-	void addTodayData(DayData todayData);
+	HealthData dailyData;
 };
 
 struct WeeklyAverage {
 	float drinkCountAverage;
 	float stepCountAverage;
 	float sleepHourAverage;
-
-	float avg(WeeklyData weeklyData);
 };
+
+struct WeeklyData {
+	std::vector<DayData> dailyData;
+};
+
+void addTodayData(WeeklyData *weekData, DayData todayData);
+WeeklyAverage avg(WeeklyData weekData);
+} // namespace ht
 #endif

@@ -1,10 +1,10 @@
 #include <stdlib.h>
 #include "clilib.h"
 
-void mainMenu();
+void cli::mainMenu();
 
 int main(void)
 {
-	mainMenu();
+	cli::mainMenu();
 	return EXIT_SUCCESS;
 }

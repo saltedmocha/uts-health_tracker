@@ -1,13 +1,6 @@
 #include "htlib.h"
-#include <cstddef>
-#include <cstdint>
 
-size_t WeeklyData::len()
+void ht::addTodayData(WeeklyData *weekData, DayData todayData)
 {
-	return sizeof(WeeklyData::dailyData);
-}
-
-float sum(uint8_t *numptr)
-{
-	return 0.0;
+	weekData->dailyData.push_back(todayData);
 }
