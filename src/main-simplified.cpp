@@ -1,8 +1,8 @@
 #include <cstdlib>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <limits>
-
+#include <string>
 
 struct DayData {
 	int drinkCount[7], sleepCount[7], stepCount[7];
@@ -115,18 +115,18 @@ void weeklyStat(DayData dayData)
 		totalSleep += dayData.sleepCount[i];
 	}
 
+
+	float averageDrink = static_cast<float>(totalDrink) / dayFilled;
+	float averageStep = static_cast<float>(totalStep) / dayFilled;
+	float averageSleep = static_cast<float>(totalSleep) / dayFilled;
+
+
 	if (dayFilled > 0) {
 		std::cout << "\nRata - Rata:\n"
-			  << "- Air     : " << std::fixed
-			  << std::setprecision(1)
-			  << static_cast<float>(totalDrink) / dayFilled
-			  << " gelas/hari\n"
-			  << "- Langkah : "
-			  << static_cast<float>(totalStep) / dayFilled
-			  << " langkah/hari\n"
-			  << "- Tidur   : "
-			  << static_cast<float>(totalSleep) / dayFilled
-			  << " jam/hari\n\n";
+			  << "- Air\t\t: " << std::fixed << std::setprecision(1)
+			  << averageDrink << " gelas/hari\n"
+			  << "- Langkah\t: " << averageStep << " langkah/hari\n"
+			  << "- Tidur\t\t: " << averageSleep << " jam/hari\n\n";
 	} else {
 		std::cout << "\nData minggu ini belum di isi.\n";
 	}
@@ -134,7 +134,80 @@ void weeklyStat(DayData dayData)
 
 void consultMenu(DayData dayData)
 {
+	int recommendedDrink = 8, recommendedStep = 5000, recommendedSleep = 8;
+	int totalDrink = 0, totalStep = 0, totalSleep = 0, dayFilled = 0;
 
+	for (int i = 0; i < 7; i++) {
+		if (dayData.drinkCount[i] != 0 || dayData.stepCount[i] != 0
+		    || dayData.sleepCount[i] != 0) {
+			dayFilled++;
+		}
+		std::cout << "\t" << i + 1 << "\t|\t" << dayData.drinkCount[i]
+			  << "\t|\t" << dayData.stepCount[i] << "\t\t|\t"
+			  << dayData.sleepCount[i] << "\n";
+
+		totalDrink += dayData.drinkCount[i];
+		totalStep += dayData.stepCount[i];
+		totalSleep += dayData.sleepCount[i];
+	}
+
+
+	float averageDrink = static_cast<float>(totalDrink) / dayFilled;
+	float averageStep = static_cast<float>(totalStep) / dayFilled;
+	float averageSleep = static_cast<float>(totalSleep) / dayFilled;
+
+
+	std::string drinkConsult;
+	if (averageDrink < recommendedDrink) {
+		drinkConsult = "Kurang ";
+		drinkConsult += std::to_string(recommendedDrink - averageDrink);
+	} else if (averageDrink > recommendedDrink) {
+		drinkConsult = "Kelebihan ";
+		drinkConsult += std::to_string(averageDrink - recommendedDrink);
+	} else {
+		drinkConsult = "Cukup baik";
+	}
+
+
+	std::string stepConsult;
+	if (averageStep < recommendedStep) {
+		stepConsult = "Kurang ";
+		stepConsult += std::to_string(recommendedStep - averageStep);
+	} else if (averageStep > recommendedStep) {
+		stepConsult = "Kelebihan ";
+		stepConsult += std::to_string(averageStep - recommendedStep);
+	} else {
+		stepConsult = "Cukup baik";
+	}
+
+
+	std::string sleepConsult;
+	if (averageSleep < recommendedSleep - 1) {
+		sleepConsult = "Kurang ";
+		sleepConsult +=
+			std::to_string((recommendedSleep - 1) - averageSleep);
+	} else if (averageSleep > recommendedSleep + 1) {
+		sleepConsult = "Kelebihan ";
+		sleepConsult += std::to_string(averageSleep - recommendedSleep);
+	} else {
+		sleepConsult = "Cukup baik";
+	}
+
+	clrscrn();
+	std::cout << "======= Rekomendasi =======\n"
+		  << "1. Air minum: \n"
+		  << "\tTarget: " << recommendedDrink << "gelas/hari\n"
+		  << "\tAnda: " << averageDrink << "gelas/hari\n"
+		  << "\tStatus: " << drinkConsult << " gelas\n"
+		  << "2. Aktivitas: \n"
+		  << "\tTarget: " << recommendedStep << "langkah/hari\n"
+		  << "\tAnda: " << averageStep << "langkah/hari\n"
+		  << "\tStatus: " << stepConsult << " langkah\n"
+		  << "3. Tidur: \n"
+		  << "\tTarget: " << recommendedSleep - 1 << "-"
+		  << recommendedSleep + 1 << "jam/hari\n"
+		  << "\tAnda: " << averageSleep << "jam/hari\n"
+		  << "\tStatus: " << sleepConsult << " jam\n\n";
 }
 
 void resetData(int drinkCount[7], int stepCount[7], int sleepCount[7])
